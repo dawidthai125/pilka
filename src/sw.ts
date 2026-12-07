@@ -60,7 +60,10 @@ const securityCacheRules = [
     handler: new NetworkOnly(),
   },
   {
-    matcher: ({ url }: { url: URL }) => url.origin.includes("supabase.co"),
+    // Supabase Cloud and the self-hosted API (any origin serving /auth|rest|storage|realtime|functions/v1).
+    matcher: ({ url, sameOrigin }: { url: URL; sameOrigin: boolean }) =>
+      url.origin.includes("supabase.co") ||
+      (!sameOrigin && /^\/(auth|rest|storage|realtime|functions|graphql)\/v1\//.test(url.pathname)),
     handler: new NetworkOnly(),
   },
   {

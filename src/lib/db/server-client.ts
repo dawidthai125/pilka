@@ -23,7 +23,8 @@ export function createDbConfig(env = process.env): pg.ClientConfig {
     user: `postgres.${projectRef}`,
     password,
     database: "postgres",
-    ssl: { rejectUnauthorized: false },
+    // Self-hosted pooler on Contabo listens on localhost without TLS (SUPABASE_DB_SSL=disable).
+    ssl: env.SUPABASE_DB_SSL === "disable" ? false : { rejectUnauthorized: false },
   };
 }
 
