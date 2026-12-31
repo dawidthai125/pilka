@@ -72,7 +72,7 @@ Dodano: `training:read`, `training:manage`, `training:attendance`, `training:ava
 | zawodnik@piorun.test | player | Potwierdzanie dostępności |
 | wlasciciel@piorun.test | owner | Pełny dostęp |
 
-Hasło: `Piorun2026!`
+Hasło: `<SETUP_TEST_PASSWORD>`
 
 ## Następne kroki (poza ETAP 3)
 

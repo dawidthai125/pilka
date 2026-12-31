@@ -59,7 +59,7 @@
 ## Smoke test (post-deploy)
 
 **Środowisko:** https://pilka-mu.vercel.app  
-**Metoda:** Supabase sign-in (`*@piorun.test` / `Piorun2026!`) + analiza HTML
+**Metoda:** Supabase sign-in (`*@piorun.test` / `<SETUP_TEST_PASSWORD>`) + analiza HTML
 
 | Scenariusz | Wynik | Weryfikacja |
 |------------|-------|-------------|

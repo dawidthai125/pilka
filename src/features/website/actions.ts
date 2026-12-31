@@ -15,6 +15,7 @@ import { clubPublicPath } from "@/lib/tenant/public-club";
 import { getClubBrandingName } from "@/lib/club/names";
 import { buildWebsiteAiNewsDraft } from "@/lib/website/insights";
 import { readString } from "@/lib/form-data";
+import { validateHexColor } from "@/lib/platform/slug";
 import { slugifyNewsTitle } from "@/lib/website/mappers";
 import { WEBSITE_GALLERY_CATEGORIES, WEBSITE_NEWS_CATEGORIES } from "@/lib/website/constants";
 import {
@@ -98,6 +99,10 @@ export async function updateWebsiteBranding(
     seo_description: readString(formData, "seoDescription") || null,
     public_site_enabled: formData.get("publicSiteEnabled") === "on",
   };
+
+  for (const color of [payload.primary_color, payload.secondary_color, payload.accent_color]) {
+    if (!validateHexColor(color)) return { error: "Kolory muszą być w formacie #RRGGBB." };
+  }
 
   const logoFile = formData.get("logo");
   if (logoFile instanceof File && logoFile.size > 0) {

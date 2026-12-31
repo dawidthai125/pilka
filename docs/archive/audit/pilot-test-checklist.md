@@ -19,7 +19,7 @@
 **Urządzenia:** najpierw **telefon** (główny scenariusz), opcjonalnie komputer (porównanie).
 
 **Dane logowania:** otrzymasz od administratora klubu (email + hasło).  
-Konta referencyjne do dry-run (tylko zespół techniczny): `trener@piorun.test`, `zawodnik@piorun.test`, `rodzic@piorun.test` — hasło `Piorun2026!`.
+Konta referencyjne do dry-run (tylko zespół techniczny): `trener@piorun.test`, `zawodnik@piorun.test`, `rodzic@piorun.test` — hasło `<SETUP_TEST_PASSWORD>`.
 
 **Zasady pilota:**
 - Nie usuwaj danych innych użytkowników.

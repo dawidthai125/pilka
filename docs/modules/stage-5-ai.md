@@ -135,7 +135,7 @@ Wymaga `SUPABASE_DB_PASSWORD`. Opcjonalnie `OPENAI_API_KEY` dla pełnej generacj
 
 ## Testowanie
 
-1. Zaloguj: `trener@piorun.test` / `Piorun2026!` lub `wlasciciel@piorun.test`
+1. Zaloguj: `trener@piorun.test` / `<SETUP_TEST_PASSWORD>` lub `wlasciciel@piorun.test`
 2. `/ai` — panel, sugestie
 3. `/ai/chat` — pytania o frekwencję, formę, bramki
 4. `/ai/reports` — raporty seed + generowanie

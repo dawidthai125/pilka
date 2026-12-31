@@ -1,4 +1,5 @@
 import { PWA_DEFAULT_THEME } from "@/lib/pwa/branding";
+import { validateHexColor } from "@/lib/platform/slug";
 
 export type ClubTheme = {
   primaryColor: string;
@@ -8,14 +9,19 @@ export type ClubTheme = {
   themeColor: string;
 };
 
+/** Kolory trafiają do znacznika <style>, więc przechodzi tylko #RRGGBB; inaczej kolor domyślny. */
+function safeHexColor(value: string | null | undefined, fallback: string): string {
+  return value && validateHexColor(value) ? value.trim() : fallback;
+}
+
 export function resolveClubTheme(settings?: {
   primaryColor?: string | null;
   secondaryColor?: string | null;
   accentColor?: string | null;
 }): ClubTheme {
-  const primaryColor = settings?.primaryColor ?? PWA_DEFAULT_THEME.primaryColor;
-  const secondaryColor = settings?.secondaryColor ?? PWA_DEFAULT_THEME.secondaryColor;
-  const accentColor = settings?.accentColor ?? "#FFFFFF";
+  const primaryColor = safeHexColor(settings?.primaryColor, PWA_DEFAULT_THEME.primaryColor);
+  const secondaryColor = safeHexColor(settings?.secondaryColor, PWA_DEFAULT_THEME.secondaryColor);
+  const accentColor = safeHexColor(settings?.accentColor, "#FFFFFF");
 
   return {
     primaryColor,

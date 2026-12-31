@@ -57,7 +57,7 @@ npm run setup:stage2
 npm run dev
 ```
 
-Zaloguj jako `trener@piorun.test` / `Piorun2026!` — pełny dostęp do modułu.
+Zaloguj jako `trener@piorun.test` / `<SETUP_TEST_PASSWORD>` — pełny dostęp do modułu.
 
 ## Pliki dokumentacji
 

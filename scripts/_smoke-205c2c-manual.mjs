@@ -10,13 +10,14 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
 import { chromium } from "playwright";
+import { requireTestPassword } from "./lib/test-password.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 dotenv.config({ path: join(root, ".env.local") });
 
 const BASE_URL = process.env.SMOKE_BASE_URL ?? "http://localhost:3000";
 const EMAIL = process.env.SMOKE_OWNER_EMAIL ?? "wlasciciel@piorun.test";
-const PASS = process.env.SETUP_TEST_PASSWORD ?? "Piorun2026!";
+const PASS = requireTestPassword();
 
 const results = [];
 const bulkSamples = [];

@@ -7,13 +7,14 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
 import { createClient } from "@supabase/supabase-js";
+import { requireTestPassword } from "./lib/test-password.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 dotenv.config({ path: join(root, ".env.local") });
 
 const BASE = "https://pilka-mu.vercel.app";
 const PROJECT_REF = "pwkqnwqvrdiaycveacxa";
-const PASS = process.env.SETUP_TEST_PASSWORD ?? "Piorun2026!";
+const PASS = requireTestPassword();
 const CLUB_ID = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
 const TAG = `prod205b3-${Date.now()}`;
 

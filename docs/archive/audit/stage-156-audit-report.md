@@ -27,7 +27,7 @@ Przeprowadzono pełny audyt ETAPU 15.6 Communication Hub — statyczny (kod + mi
 | Typecheck | `npm run typecheck` | Typy TS |
 | Build | `npm run build` | Kompilacja produkcyjna |
 
-**Konta testowe:** `wlasciciel@`, `prezes@`, `trener@`, `zawodnik@`, `rodzic@`, `sponsor@` (hasło `Piorun2026!`).
+**Konta testowe:** `wlasciciel@`, `prezes@`, `trener@`, `zawodnik@`, `rodzic@`, `sponsor@` (hasło `<SETUP_TEST_PASSWORD>`).
 
 **Uruchomienie pełnego audytu:**
 
