@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
 import { connectDb } from "./lib/db-client.mjs";
 import { createClient } from "@supabase/supabase-js";
+import { requireTestPassword } from "./lib/test-password.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
@@ -29,7 +30,7 @@ const PROJECT_REF =
   "pwkqnwqvrdiaycveacxa";
 const CLUB_ID = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
 const TEAM_ID = "b2c3d4e5-f6a7-8901-bcde-f12345678901";
-const TEST_PASSWORD = process.env.SETUP_TEST_PASSWORD ?? "Piorun2026!";
+const TEST_PASSWORD = requireTestPassword();
 
 const TEST_USERS = [
   { email: "wlasciciel@piorun.test", role: "owner", fullName: "Jan Właściciel" },

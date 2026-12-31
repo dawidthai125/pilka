@@ -53,7 +53,7 @@ Warningi nieblokujące:
 ## 4. Smoke Tests
 
 **Środowisko:** https://pilka-mu.vercel.app  
-**Metoda:** logowanie Supabase (`*@piorun.test` / `Piorun2026!`) + HTTP 200 na kluczowych trasach
+**Metoda:** logowanie Supabase (`*@piorun.test` / `<SETUP_TEST_PASSWORD>`) + HTTP 200 na kluczowych trasach
 
 | Rola | Scenariusz | Wynik |
 |------|------------|-------|

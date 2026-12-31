@@ -147,8 +147,8 @@ Przykładowe pytania: zaległe składki, koszty sezonu, sponsorzy bez wpłaty, r
 
 | Email | Rola | Hasło |
 |-------|------|-------|
-| skarbnik@piorun.test | treasurer | Piorun2026! |
-| rodzic@piorun.test | parent | Piorun2026! |
+| skarbnik@piorun.test | treasurer | <SETUP_TEST_PASSWORD> |
+| rodzic@piorun.test | parent | <SETUP_TEST_PASSWORD> |
 
 Rodzic powiązany z zawodnikiem **Marcin Lewandowski** (`/finance/portal`).
 

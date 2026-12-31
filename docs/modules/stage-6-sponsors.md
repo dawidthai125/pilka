@@ -149,7 +149,7 @@ Wymaga `SUPABASE_DB_PASSWORD` w `.env.local`.
 
 ## Konto testowe
 
-- Email: `sponsor@piorun.test` / hasło: `Piorun2026!`
+- Email: `sponsor@piorun.test` / hasło: `<SETUP_TEST_PASSWORD>`
 - Powiązany sponsor: **Budmax Sp. z o.o.** (seed)
 
 ## Seed danych

@@ -181,7 +181,7 @@ Setup: `npm run setup:stage4` (wymaga `SUPABASE_DB_PASSWORD` w `.env.local`).
 
 ## Testowanie
 
-1. Zaloguj się jako `trener@piorun.test` / `Piorun2026!`
+1. Zaloguj się jako `trener@piorun.test` / `<SETUP_TEST_PASSWORD>`
 2. Uruchom migracje: `npm run setup:stage4`
 3. Otwórz `/matches` — widoki miesiąc/tydzień/lista, filtry
 4. Wejdź w zakończony mecz — kadra, formacja, statystyki, MVP

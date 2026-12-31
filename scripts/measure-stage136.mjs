@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
 import { createClient } from "@supabase/supabase-js";
 import { connectDb } from "./lib/db-client.mjs";
+import { requireTestPassword } from "./lib/test-password.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
@@ -21,7 +22,7 @@ const BASE_URL = process.env.MEASURE_BASE_URL ?? "http://localhost:3000";
 const RUNS = Number(process.env.MEASURE_RUNS ?? 3);
 const CLUB_ID = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
 const TEST_EMAIL = process.env.MEASURE_USER_EMAIL ?? "wlasciciel@piorun.test";
-const TEST_PASSWORD = process.env.SETUP_TEST_PASSWORD ?? "Piorun2026!";
+const TEST_PASSWORD = requireTestPassword();
 const PROJECT_REF =
   process.env.SUPABASE_PROJECT_REF ??
   process.env.NEXT_PUBLIC_SUPABASE_URL?.match(/https:\/\/([^.]+)/)?.[1];

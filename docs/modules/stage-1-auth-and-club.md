@@ -113,7 +113,7 @@ Skrypt wykonuje: migracje SQL → seed użytkowników → (opcjonalnie) konfigur
 
 ### Użytkownicy testowi
 
-Hasło dla wszystkich: **`Piorun2026!`**
+Hasło dla wszystkich: **`<SETUP_TEST_PASSWORD>`**
 
 | Email | Rola |
 |-------|------|
@@ -155,7 +155,7 @@ npm run setup:stage1
 npm run dev
 ```
 
-Zaloguj się np. jako `wlasciciel@piorun.test` / `Piorun2026!`
+Zaloguj się np. jako `wlasciciel@piorun.test` / `<SETUP_TEST_PASSWORD>`
 
 ## Test plan
 
