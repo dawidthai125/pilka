@@ -1,9 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { getSiteUrl, isPublicRegistrationEnabled } from "@/config/env";
+import { clientAddress, releaseLoginSlot, takeLoginSlot } from "@/lib/auth/login-throttle";
 import { createClient } from "@/lib/supabase/server";
 
 export type AuthActionState = {
@@ -22,8 +24,18 @@ export async function signInWithPassword(
     return { error: "Podaj email i hasło." };
   }
 
+  const slot = takeLoginSlot(email, clientAddress((await headers()).get("x-forwarded-for")));
+  if (!slot.allowed) {
+    return { error: `Zbyt wiele prób logowania. Spróbuj ponownie za ${slot.waitMinutes} min.` };
+  }
+
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+
+  // Awaria albo limit po stronie serwera kont to nie jest złe hasło.
+  if (!error || !error.status || error.status >= 500 || error.status === 429) {
+    releaseLoginSlot(slot, !error);
+  }
 
   if (error) {
     return { error: "Nieprawidłowy email lub hasło." };
