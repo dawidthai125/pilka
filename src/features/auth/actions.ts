@@ -5,7 +5,9 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { getSiteUrl, isPublicRegistrationEnabled } from "@/config/env";
+import { EMAIL_LINK_PATH, type EmailLinkTokens } from "@/lib/auth/email-link";
 import { clientAddress, releaseLoginSlot, takeLoginSlot } from "@/lib/auth/login-throttle";
+import { createEmailLinkClient } from "@/lib/supabase/email-link-client";
 import { createClient } from "@/lib/supabase/server";
 
 export type AuthActionState = {
@@ -98,9 +100,8 @@ export async function requestPasswordReset(
     return { error: "Podaj adres email." };
   }
 
-  const supabase = await createClient();
-  const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${getSiteUrl()}/reset-password`,
+  const { error } = await createEmailLinkClient().auth.resetPasswordForEmail(email, {
+    redirectTo: `${getSiteUrl()}${EMAIL_LINK_PATH}`,
   });
 
   if (error) {
@@ -112,6 +113,24 @@ export async function requestPasswordReset(
   return {
     success: "Jeśli konto istnieje, wysłaliśmy link do resetu hasła na podany adres email.",
   };
+}
+
+/** Signs the user in with the session from an e-mail link; the password is set in the next step. */
+export async function completeEmailLink(tokens: EmailLinkTokens): Promise<boolean> {
+  if (typeof tokens?.accessToken !== "string" || typeof tokens?.refreshToken !== "string") {
+    return false;
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.setSession({
+    access_token: tokens.accessToken,
+    refresh_token: tokens.refreshToken,
+  });
+  if (error || !data.user) return false;
+
+  const { activateInvitedMemberships } = await import("@/lib/members/activate-invited-memberships");
+  await activateInvitedMemberships(data.user.id);
+  return true;
 }
 
 export async function updatePassword(
@@ -131,6 +150,10 @@ export async function updatePassword(
 
   const supabase = await createClient();
   const { error } = await supabase.auth.updateUser({ password });
+
+  if (error?.code === "same_password") {
+    return { error: "Nowe hasło musi być inne niż dotychczasowe." };
+  }
 
   if (error) {
     return { error: "Nie udało się zaktualizować hasła. Spróbuj ponownie." };

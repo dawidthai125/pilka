@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
 
+import { getSiteUrl } from "@/config/env";
 import { safeRedirectPath } from "@/lib/validators";
 import { createClient } from "@/lib/supabase/server";
 
 export async function GET(request: Request) {
-  const { searchParams, origin } = new URL(request.url);
+  const { searchParams } = new URL(request.url);
+  // Behind the reverse proxy request.url holds the internal address (localhost).
+  const origin = getSiteUrl();
   const code = searchParams.get("code");
   const next = safeRedirectPath(searchParams.get("next"));
 

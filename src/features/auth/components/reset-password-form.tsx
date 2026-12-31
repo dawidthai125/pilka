@@ -17,14 +17,14 @@ import {
 
 const initialState: AuthActionState = {};
 
-export function ResetPasswordForm() {
+export function ResetPasswordForm({ email }: { email: string }) {
   const [state, action, pending] = useActionState(updatePassword, initialState);
 
   return (
     <Card>
       <CardHeader>
         <CardTitle>Nowe hasło</CardTitle>
-        <CardDescription>Ustaw nowe hasło do swojego konta.</CardDescription>
+        <CardDescription>Ustaw nowe hasło do konta {email}.</CardDescription>
       </CardHeader>
       <form action={action}>
         <CardContent className="space-y-4">

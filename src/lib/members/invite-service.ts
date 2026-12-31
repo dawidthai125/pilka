@@ -1,4 +1,5 @@
 import { getSiteUrl } from "@/config/env";
+import { EMAIL_LINK_PATH } from "@/lib/auth/email-link";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { ClubRole } from "@/types/rbac";
 
@@ -113,7 +114,7 @@ export async function inviteClubMember(input: InviteMemberInput): Promise<Invite
 
   const { userId } = await inviteUserByEmailWithGuard(admin, input.clubId, normalized, {
     data: { full_name: fullName },
-    redirectTo: `${getSiteUrl()}/auth/callback`,
+    redirectTo: `${getSiteUrl()}${EMAIL_LINK_PATH}`,
   });
 
   const { error: membershipError } = await admin.from("club_memberships").upsert(
@@ -181,7 +182,7 @@ export async function resendClubInvite(input: {
 
   await inviteUserByEmailWithGuard(admin, input.clubId, email, {
     data: { full_name: input.fullName ?? profile?.full_name ?? "Członek klubu" },
-    redirectTo: `${getSiteUrl()}/auth/callback`,
+    redirectTo: `${getSiteUrl()}${EMAIL_LINK_PATH}`,
   });
 
   await admin

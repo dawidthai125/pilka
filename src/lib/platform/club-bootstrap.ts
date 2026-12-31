@@ -1,6 +1,8 @@
 import type pg from "pg";
 
 import { connectServerDb } from "@/lib/db/server-client";
+import { getSiteUrl } from "@/config/env";
+import { EMAIL_LINK_PATH } from "@/lib/auth/email-link";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
   appendAuditToClubSettings,
@@ -76,6 +78,7 @@ async function ensureOwnerViaAuth(
 
   const { data, error } = await admin.auth.admin.inviteUserByEmail(normalized, {
     data: { full_name: "Club Owner" },
+    redirectTo: `${getSiteUrl()}${EMAIL_LINK_PATH}`,
   });
   if (error || !data.user) throw new Error(`Zaproszenie właściciela nie powiodło się: ${error?.message ?? "unknown"}`);
 

@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-import { getClientEnv } from "@/config/env";
+import { getClientEnv, getSiteUrl } from "@/config/env";
 import {
   clubPublicPath,
   extractRouteClubSlug,
@@ -106,13 +106,24 @@ async function fetchLegacyRedirectClubSlug(
   return data?.slug ? String(data.slug) : null;
 }
 
+/**
+ * Behind the reverse proxy request.nextUrl holds the internal address (localhost:3130),
+ * so redirects must be built from the public address.
+ */
+function publicUrl(request: NextRequest, pathname: string, search = ""): URL {
+  const url = new URL(getSiteUrl());
+  const host = request.headers.get("host") ?? "";
+  if (resolveClubSlugFromHost(host)) url.host = host;
+  url.pathname = pathname;
+  url.search = search;
+  return url;
+}
+
 function buildLegacyRedirectUrl(request: NextRequest, clubSlug: string): URL {
   const { pathname } = request.nextUrl;
   const targetPath =
     pathname === "/" ? clubPublicPath(clubSlug) : clubPublicPath(clubSlug, pathname);
-  const url = request.nextUrl.clone();
-  url.pathname = targetPath;
-  return url;
+  return publicUrl(request, targetPath, request.nextUrl.search);
 }
 
 export async function middleware(request: NextRequest) {
@@ -178,17 +189,17 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   if (!user && isProtectedRoute(pathname)) {
-    const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = "/login";
+    const redirectUrl = publicUrl(request, "/login", request.nextUrl.search);
     redirectUrl.searchParams.set("next", pathname);
     return NextResponse.redirect(redirectUrl);
   }
 
-  if (user && isAuthRoute(pathname)) {
-    const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = "/dashboard";
-    redirectUrl.search = "";
-    return NextResponse.redirect(redirectUrl);
+  // A user who came from an e-mail link is signed in and still has to set a password.
+  // An account without a club is sent to /login by the dashboard; sending it back would loop.
+  const hasNoClub =
+    pathname === "/login" && request.nextUrl.searchParams.get("error") === "no_membership";
+  if (user && isAuthRoute(pathname) && pathname !== "/reset-password" && !hasNoClub) {
+    return NextResponse.redirect(publicUrl(request, "/dashboard"));
   }
 
   return supabaseResponse;

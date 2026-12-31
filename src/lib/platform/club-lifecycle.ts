@@ -1,4 +1,6 @@
 import { connectServerDb } from "@/lib/db/server-client";
+import { getSiteUrl } from "@/config/env";
+import { EMAIL_LINK_PATH } from "@/lib/auth/email-link";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { buildPlatformAuditEntry, logPlatformAudit } from "@/lib/platform/audit";
 import {
@@ -173,6 +175,7 @@ export async function resendOwnerInvite(input: {
 
   const { error: inviteError } = await admin.auth.admin.inviteUserByEmail(ownerEmail, {
     data: { full_name: "Club Owner" },
+    redirectTo: `${getSiteUrl()}${EMAIL_LINK_PATH}`,
   });
 
   if (inviteError) {
